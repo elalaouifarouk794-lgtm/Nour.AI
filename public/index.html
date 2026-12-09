@@ -1,0 +1,148 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOUR AI · نور</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Inter:wght@400;600&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b1f;--card:rgba(255,255,255,.05);--bd:rgba(255,255,255,.1);--tx:#e8ecff;--mu:#8a93c4;--g:linear-gradient(135deg,#7c3aed,#2563eb)}
+[data-theme=light]{--bg:#f3f5ff;--card:rgba(255,255,255,.75);--bd:rgba(20,30,80,.12);--tx:#10163a;--mu:#5b6494}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.7 Tajawal,Inter,system-ui,sans-serif;background:radial-gradient(1100px 600px at 85% -10%,#4c1d9566,transparent),radial-gradient(900px 500px at 0 105%,#1d4ed855,transparent),var(--bg);color:var(--tx);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+.glass{background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:18px}
+.btn{background:var(--g);border:0;color:#fff;padding:9px 16px;border-radius:12px;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px #5b3df566}
+.btn.ghost{background:var(--card);border:1px solid var(--bd);color:var(--tx)}.btn.sm{padding:4px 10px;font-size:13px}
+input,select,textarea{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;width:100%;outline:0;transition:.2s}input:focus,select:focus,textarea:focus{border-color:#7c6cff;box-shadow:0 0 0 3px #7c6cff33}
+select option{color:#111}
+.orb{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fffc,#a78bfa 25%,#6d28d9 55%,#2563eb);box-shadow:0 0 60px #7c3aed99,inset 0 0 30px #fff3;animation:float 4s ease-in-out infinite;flex:none}
+.orb.sm{width:30px;height:30px;box-shadow:0 0 16px #7c3aed99;animation:none}.orb.think{animation:pulse 1s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) scale(1.04)}}@keyframes pulse{50%{transform:scale(1.2);filter:hue-rotate(50deg)}}@keyframes fi{from{opacity:0;transform:translateY(10px)}}@keyframes spin{to{transform:rotate(360deg)}}
+.fade{animation:fi .4s ease}.grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+#auth{min-height:100vh;display:grid;place-items:center;padding:20px}#auth .box{width:min(400px,100%);padding:28px;display:grid;gap:12px;text-align:center;justify-items:center}#auth .box>*{width:100%}#auth .box .orb{width:96px}
+#app{display:none;height:100vh}aside{width:240px;margin:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;margin-bottom:10px}
+.nav{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;cursor:pointer;color:var(--mu);transition:.2s;border:0;background:0;text-align:start}.nav:hover{background:var(--card);color:var(--tx)}.nav.on{background:var(--g);color:#fff;box-shadow:0 6px 20px #5b3df544}
+.user{margin-top:auto;display:flex;gap:10px;align-items:center;padding:8px}.av{width:38px;height:38px;border-radius:50%;background:var(--g);display:grid;place-items:center;color:#fff;overflow:hidden;flex:none}.av img{width:100%;height:100%;object-fit:cover}
+main{flex:1;overflow:auto;padding:12px 12px 12px 4px}#view{height:100%}
+h2{margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{padding:16px;display:grid;gap:8px;transition:.25s;align-content:start}.card:hover{transform:translateY(-4px);border-color:#7c6cff88;box-shadow:0 14px 40px #4c1d9540}
+.big{font-size:34px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mu{color:var(--mu);font-size:13px}.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:#7c3aed33}
+.chatwrap{display:flex;gap:12px;height:calc(100vh - 24px)}.hist{width:230px;padding:10px;overflow:auto;display:grid;gap:4px;align-content:start}.hi{padding:8px 10px;border-radius:10px;cursor:pointer;font-size:13px;display:flex;justify-content:space-between;gap:6px}.hi:hover{background:var(--card)}
+.chatcol{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}.msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:4px}
+.msg{max-width:min(760px,92%);padding:12px 16px;border-radius:18px;animation:fi .3s;overflow-wrap:anywhere}.msg.user{align-self:flex-end;background:var(--g);color:#fff}.msg.model{align-self:flex-start;display:flex;gap:10px}.msg.model .b{flex:1;min-width:0}
+pre{background:#0008;color:#e8ecff;padding:10px;border-radius:10px;overflow:auto;direction:ltr;text-align:left;margin:6px 0}
+.comp{display:flex;gap:6px;padding:8px;align-items:flex-end}.comp textarea{border:0;background:0;resize:none;max-height:140px}.ib{background:0;border:0;font-size:20px;cursor:pointer;padding:6px;border-radius:10px}.ib:hover,.ib.on{background:var(--card)}
+.ayah{padding:14px;display:grid;gap:8px}.ar{font-family:'Amiri Quran',serif;font-size:26px;line-height:2.2;direction:rtl;text-align:right}
+.prog{height:8px;border-radius:9px;background:var(--card);overflow:hidden}.prog i{display:block;height:100%;background:var(--g);transition:.5s}
+.st{font-size:12px;padding:2px 10px;border-radius:99px}.st.queued{background:#8883}.st.working{background:#2563eb55;animation:pulse 1s infinite}.st.done{background:#10b98155}.st.error{background:#ef444455}
+dialog{margin:auto;border:1px solid var(--bd);border-radius:18px;background:var(--bg);color:var(--tx);padding:20px;width:min(480px,94vw)}dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}dialog form{display:grid;gap:10px}
+#toast{position:fixed;bottom:90px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;padding:10px 18px;border-radius:14px;background:#111c;color:#fff;display:none;z-index:99}
+.two{display:grid;grid-template-columns:260px 1fr;gap:12px;height:calc(100vh - 24px)}.two>div{overflow:auto;padding:12px}
+@media(max-width:800px){aside{position:fixed;bottom:0;inset-inline:0;margin:0;flex-direction:row;justify-content:space-around;border-radius:18px 18px 0 0;z-index:5;width:auto}aside .lbl,.user,.logo{display:none}.nav{padding:10px}main{padding:8px 8px 80px}.hist{display:none}.chatwrap,.two{height:calc(100vh - 100px)}.two{grid-template-columns:1fr}.two>div:first-child{max-height:30vh}}
+</style></head><body>
+<div id="auth"></div>
+<div id="app"><aside class="glass" id="side"></aside><main><div id="view"></div></main></div>
+<dialog id="dlg"></dialog><div id="toast"></div>
+<script>
+const L={
+ar:{dash:'لوحة التحكم',chat:'المحادثة',agents:'الوكلاء',work:'مساحة العمل',quran:'القرآن',set:'الإعدادات',login:'تسجيل الدخول',register:'إنشاء حساب',email:'البريد الإلكتروني',pass:'كلمة المرور (٨ أحرف+)',name:'الاسم',newagent:'وكيل جديد',save:'حفظ',cancel:'إلغاء',del:'حذف',share:'مشاركة علنية',run:'تشغيل',ph:'اكتب رسالتك…',newchat:'محادثة جديدة',copy:'نسخ',export:'تصدير',plans:'الاشتراكات',saved:'تم الحفظ',search:'اسم السورة أو 2:255',tajweed:'شرح التجويد',descr:'الوصف',instr:'تعليمات النظام',model:'النموذج',temp:'الإبداع',task:'صف مهمة معقدة وسيوزّعها المنسّق على الوكلاء…',final:'الإجابة النهائية',logout:'خروج',google:'المتابعة عبر Google',lang:'اللغة',theme:'المظهر',mem:'حفظت',chatw:'محادثة',edit:'تعديل',comm:'مجتمع',upg:'ترقية',stats:'النشاط',hi:'مرحباً',convs:'محادثات',msgs:'رسائل',myag:'وكلائي',speed:'السرعة',orch:'المنسّق يحلل الطلب…',noconf:'يتطلب إعداد GOOGLE_CLIENT_ID',voice:'وضع المحادثة الصوتية',hist:'السجل'},
+fr:{dash:'Tableau de bord',chat:'Discussion',agents:'Agents',work:'Espace de travail',quran:'Coran',set:'Réglages',login:'Connexion',register:'Créer un compte',email:'E-mail',pass:'Mot de passe (8+)',name:'Nom',newagent:'Nouvel agent',save:'Enregistrer',cancel:'Annuler',del:'Supprimer',share:'Partager publiquement',run:'Lancer',ph:'Écrivez votre message…',newchat:'Nouvelle discussion',copy:'Copier',export:'Exporter',plans:'Abonnements',saved:'Enregistré',search:'Nom de sourate ou 2:255',tajweed:'Expliquer le tajwid',descr:'Description',instr:'Instructions système',model:'Modèle',temp:'Créativité',task:'Décrivez une tâche complexe, l’orchestrateur la répartit…',final:'Réponse finale',logout:'Déconnexion',google:'Continuer avec Google',lang:'Langue',theme:'Thème',mem:'Mémorisé',chatw:'Discuter',edit:'Modifier',comm:'Communauté',upg:'Passer à ce plan',stats:'Activité',hi:'Bonjour',convs:'Discussions',msgs:'Messages',myag:'Mes agents',speed:'Vitesse',orch:'L’orchestrateur analyse la demande…',noconf:'Nécessite GOOGLE_CLIENT_ID',voice:'Mode vocal',hist:'Historique'},
+en:{dash:'Dashboard',chat:'Chat',agents:'Agents',work:'Workspace',quran:'Quran',set:'Settings',login:'Log in',register:'Sign up',email:'Email',pass:'Password (8+)',name:'Name',newagent:'New agent',save:'Save',cancel:'Cancel',del:'Delete',share:'Share publicly',run:'Run',ph:'Type your message…',newchat:'New chat',copy:'Copy',export:'Export',plans:'Subscriptions',saved:'Saved',search:'Surah name or 2:255',tajweed:'Explain tajweed',descr:'Description',instr:'System instructions',model:'Model',temp:'Creativity',task:'Describe a complex task; the Orchestrator will split it across agents…',final:'Final answer',logout:'Log out',google:'Continue with Google',lang:'Language',theme:'Theme',mem:'Memorized',chatw:'Chat',edit:'Edit',comm:'Community',upg:'Upgrade',stats:'Activity',hi:'Welcome',convs:'Conversations',msgs:'Messages',myag:'My agents',speed:'Speed',orch:'Orchestrator is analysing the request…',noconf:'Requires GOOGLE_CLIENT_ID',voice:'Voice conversation mode',hist:'History'}};
+const $=s=>document.querySelector(s),h=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S={token:localStorage.nt,user:null,agents:[],lang:localStorage.nl||'ar',theme:localStorage.nth||'dark',conv:null,voice:false,view:'dash',cfg:{}};
+const t=k=>L[S.lang][k]||L.en[k]||k,V={};
+const md=s=>h(s).replace(/```\w*\n?([\s\S]*?)```/g,'<pre>$1</pre>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\n/g,'<br>');
+function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(toast.i);toast.i=setTimeout(()=>e.style.display='none',3200)}
+async function api(p,o={}){const r=await fetch('/api'+p,{method:o.method||(o.body?'POST':'GET'),headers:{'content-type':'application/json',...(S.token&&{authorization:'Bearer '+S.token})},body:o.body&&JSON.stringify(o.body)});
+ const d=await r.json().catch(()=>({}));if(r.status===401&&S.token&&p!=='/auth/login'){logout();}if(!r.ok)throw new Error(d.error||r.status);return d}
+const lc=()=>({ar:'ar-SA',fr:'fr-FR',en:'en-US'}[S.lang]);
+const speak=x=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.replace(/[*`#]/g,''));u.lang=lc();speechSynthesis.speak(u)};
+const avatar=u=>`<div class="av">${u.avatar?`<img src="${h(u.avatar)}">`:h((u.name||'?')[0].toUpperCase())}</div>`;
+function applyLang(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';document.documentElement.dataset.theme=S.theme;localStorage.nl=S.lang;localStorage.nth=S.theme;S.user?(shell(),show(S.view)):authView()}
+function authView(reg){$('#app').style.display='none';$('#auth').style.display='grid';
+ $('#auth').innerHTML=`<div class="glass box fade"><div class="orb" style="margin:auto"></div><h1 class="grad">NOUR AI · نور</h1>
+ ${reg?`<input id=an placeholder="${t('name')}">`:''}<input id=ae type=email placeholder="${t('email')}"><input id=ap type=password placeholder="${t('pass')}">
+ <button class=btn id=ago>${reg?t('register'):t('login')}</button><div id=gb>${S.cfg.googleClientId?'':`<button class="btn ghost" disabled title="${t('noconf')}">G · ${t('google')} (${t('noconf')})</button>`}</div>
+ <a href="#" id=sw class=mu>${reg?t('login'):t('register')}</a><div class=row style="justify-content:center">${['ar','fr','en'].map(l=>`<button class="btn ghost sm" data-l=${l}>${l.toUpperCase()}</button>`).join('')}</div></div>`;
+ $('#sw').onclick=e=>{e.preventDefault();authView(!reg)};document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;applyLang()});
+ $('#ago').onclick=async()=>{try{const d=await api(reg?'/auth/register':'/auth/login',{body:{name:reg?$('#an').value:undefined,email:$('#ae').value,password:$('#ap').value}});session(d)}catch(e){toast(e.message)}};
+ if(S.cfg.googleClientId&&window.google){google.accounts.id.initialize({client_id:S.cfg.googleClientId,callback:r=>api('/auth/google',{body:{credential:r.credential}}).then(session).catch(e=>toast(e.message))});google.accounts.id.renderButton($('#gb'),{theme:'filled_blue',width:340})}}
+async function session(d){S.token=localStorage.nt=d.token;S.user=d.user;await enter()}
+function logout(){delete localStorage.nt;S.token=S.user=null;applyLang()}
+async function enter(){S.agents=await api('/agents');$('#auth').style.display='none';$('#app').style.display='flex';shell();show('dash')}
+const NAV=[['dash','▦'],['chat','💬'],['agents','🧩'],['work','✨'],['quran','📖'],['set','⚙️']];
+function shell(){$('#side').innerHTML=`<div class=logo><div class="orb sm"></div><b class=grad>NOUR AI</b></div>${NAV.map(([k,i])=>`<button class="nav ${S.view===k?'on':''}" data-v=${k}><span>${i}</span><span class=lbl>${t(k)}</span></button>`).join('')}<div class=user>${avatar(S.user)}<div><b>${h(S.user.name)}</b><div class=mu>${S.user.plan}</div></div></div>`;
+ document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>show(b.dataset.v))}
+function show(v){S.view=v;shell();$('#view').className='fade';$('#view').innerHTML='';void $('#view').offsetWidth;V[v]().catch(e=>toast(e.message))}
+// Dashboard
+V.dash=async()=>{const d=await api('/stats'),nm=id=>(S.agents.find(a=>a.id===id)||{name:id,avatar:'🧠'});const mx=Math.max(1,...d.byAgent.map(x=>x.c));
+ $('#view').innerHTML=`<div class=row style="gap:16px;margin-bottom:18px"><div class=orb></div><div><h2 class=grad style="margin:0">${t('hi')}, ${h(S.user.name)}</h2><div class=mu>NOUR AI</div></div></div>
+ <div class=grid>${[['convs',d.convs],['msgs',d.msgs],['myag',d.agents]].map(([k,v])=>`<div class="glass card"><div class=mu>${t(k)}</div><div class="big grad">${v}</div></div>`).join('')}</div>
+ <h2 style="margin-top:22px">${t('stats')}</h2><div class="glass card">${d.byAgent.map(x=>`<div class=row><span style="width:170px">${nm(x.agent).avatar||'🧠'} ${h(nm(x.agent).name)}</span><div class=prog style="flex:1"><i style="width:${x.c/mx*100}%"></i></div><span class=mu>${x.c}</span></div>`).join('')||'—'}</div>`};
+// Chat
+function addMsg(role,txt,raw){const m=document.createElement('div');m.className='msg '+role;
+ if(role==='model'){m.innerHTML=`<div class="orb sm"></div><div class=b>${raw?txt:md(txt)}${raw?'':`<div class=row style="margin-top:6px"><button class="btn ghost sm" data-a=c>${t('copy')}</button><button class="btn ghost sm" data-a=s>🔊</button><button class="btn ghost sm" data-a=e>${t('export')}</button></div>`}</div>`;
+  m.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(b.dataset.a==='c')navigator.clipboard.writeText(txt).then(()=>toast(t('saved')));else if(b.dataset.a==='s')speak(txt);else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/markdown'}));a.download='nour-answer.md';a.click()}})}
+ else m.textContent=txt;const c=$('#msgs');c.appendChild(m);c.scrollTop=c.scrollHeight;return m}
+async function send(){const m=$('#inp').value.trim();if(!m)return;$('#inp').value='';addMsg('user',m);const th=addMsg('model','<div class="orb sm think"></div>',true);
+ try{const d=await api('/chat',{body:{agent:$('#ag').value,conv:S.conv,message:m,fileText:S.file,image:S.img}});S.conv=d.conv;S.file=S.img=null;$('#att').textContent='';th.remove();addMsg('model',d.text);hist();if(S.voice)speak(d.text)}catch(e){th.remove();addMsg('model','⚠️ '+h(e.message),true)}}
+async function hist(){const l=await api('/conversations');$('#hist').innerHTML=`<b class=mu>${t('hist')}</b>`+l.map(c=>`<div class=hi data-id=${c.id}><span>${(S.agents.find(a=>a.id===c.agent)||{avatar:'🧠'}).avatar} ${h(c.title)}</span><span data-d=${c.id}>✕</span></div>`).join('');
+ document.querySelectorAll('.hi').forEach(e=>e.onclick=async ev=>{if(ev.target.dataset.d){await api('/conversations/'+ev.target.dataset.d,{method:'DELETE'});if(S.conv==ev.target.dataset.d)newChat();return hist()}
+  const c=await api('/conversations/'+e.dataset.id);S.conv=c.id;$('#ag').value=c.agent;$('#msgs').innerHTML='';c.msgs.forEach(x=>addMsg(x.role,x.content))})}
+function newChat(){S.conv=null;S.file=S.img=null;if($('#msgs'))$('#msgs').innerHTML=''}
+V.chat=async()=>{$('#view').innerHTML=`<div class=chatwrap><div class="glass hist" id=hist></div><div class=chatcol><div class=row><select id=ag style="flex:1">${S.agents.map(a=>`<option value="${a.id}">${a.avatar} ${h(a.name)}</option>`).join('')}</select><button class="btn ghost" id=nc>${t('newchat')}</button><button class="ib" id=vm title="${t('voice')}">🎧</button></div>
+ <div class=msgs id=msgs></div><div id=att class=mu></div><div class="comp glass"><input type=file id=ff accept=".pdf,.txt,.docx" hidden><input type=file id=fi accept="image/*" hidden><button class=ib id=fb>📎</button><button class=ib id=ib>🖼️</button><textarea id=inp rows=1 placeholder="${t('ph')}"></textarea><button class=ib id=mic>🎤</button><button class=btn id=snd>➤</button></div></div></div>`;
+ if(S.pre){$('#ag').value=S.pre;S.pre=null}newChat();hist();$('#nc').onclick=newChat;$('#snd').onclick=send;$('#inp').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+ $('#vm').onclick=()=>{S.voice=!S.voice;$('#vm').classList.toggle('on',S.voice);if(S.voice)$('#ag').value='voice'};
+ $('#fb').onclick=()=>$('#ff').click();$('#ib').onclick=()=>$('#fi').click();
+ $('#ff').onchange=async e=>{const f=e.target.files[0];if(!f)return;const fd=new FormData();fd.append('file',f);$('#att').textContent='⏳ '+f.name;
+  const r=await fetch('/api/upload',{method:'POST',headers:{authorization:'Bearer '+S.token},body:fd}),d=await r.json();if(!r.ok){$('#att').textContent='';return toast(d.error)}S.file=d.text;$('#att').textContent='📎 '+d.name};
+ $('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.img={mime:f.type,data:r.result.split(',')[1]};$('#att').textContent='🖼️ '+f.name};r.readAsDataURL(f)};
+ $('#mic').onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return toast('Speech recognition not supported in this browser');const r=new R;r.lang=lc();$('#mic').classList.add('on');
+  r.onresult=e=>{$('#inp').value=e.results[0][0].transcript;if(S.voice)send()};r.onend=()=>$('#mic').classList.remove('on');r.onerror=e=>toast(e.error);r.start()}};
+// Agents
+V.agents=async()=>{S.agents=await api('/agents');const card=a=>`<div class="glass card"><div class=row><span class=big>${h(a.avatar)}</span><div style="flex:1"><b>${h(a.name)}</b><div class=row>${a.builtin?'<span class=tag>core</span>':a.mine?`<span class=tag>${a.public?'public':'private'}</span>`:`<span class=tag>${t('comm')}</span>`}${a.model?`<span class=tag>${a.model.replace('gemini-','')}</span>`:''}</div></div></div><div class=mu>${h(a.descr)}</div>
+ <div class=row><button class="btn sm" data-c=${a.id}>${t('chatw')}</button>${a.mine?`<button class="btn ghost sm" data-e=${a.id}>${t('edit')}</button><button class="btn ghost sm" data-x=${a.id}>${t('del')}</button>`:''}</div></div>`;
+ $('#view').innerHTML=`<div class=row style="justify-content:space-between"><h2>${t('agents')}</h2><button class=btn id=na>+ ${t('newagent')}</button></div><div class=grid>${S.agents.map(card).join('')}</div>`;
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.pre=b.dataset.c;show('chat')});document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>agentForm(S.agents.find(a=>a.id===b.dataset.e)));
+ document.querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{if(confirm(t('del')+'?')){await api('/agents/'+b.dataset.x,{method:'DELETE'});show('agents')}});$('#na').onclick=()=>agentForm({})};
+function agentForm(a){const d=$('#dlg');d.innerHTML=`<form method=dialog><h3>${a.id?t('edit'):t('newagent')}</h3><div class=row><input id=fa value="${h(a.avatar||'🤖')}" style="width:70px;font-size:22px;text-align:center"><input id=fn placeholder="${t('name')}" value="${h(a.name||'')}" style="flex:1"></div>
+ <input id=fd placeholder="${t('descr')}" value="${h(a.descr||'')}"><textarea id=fs rows=5 placeholder="${t('instr')}">${h(a.instructions||'')}</textarea>
+ <select id=fm>${['gemini-2.5-flash','gemini-2.5-pro','gemini-2.5-flash-lite'].map(m=>`<option ${a.model===m?'selected':''}>${m}</option>`).join('')}</select>
+ <label class=mu>${t('temp')}: <input id=ft type=range min=0 max=2 step=.1 value="${a.temp??.7}"></label><label class=row><input type=checkbox id=fp style="width:auto" ${a.public?'checked':''}> ${t('share')}</label>
+ <div class=row><button class=btn id=fsv value=x>${t('save')}</button><button class="btn ghost" value=cancel>${t('cancel')}</button></div></form>`;d.showModal();
+ $('#fsv').onclick=async e=>{e.preventDefault();try{await api(a.id?'/agents/'+a.id:'/agents',{method:a.id?'PUT':'POST',body:{avatar:$('#fa').value,name:$('#fn').value,descr:$('#fd').value,instructions:$('#fs').value,model:$('#fm').value,temp:+$('#ft').value,public:$('#fp').checked}});d.close();show('agents')}catch(x){toast(x.message)}}}
+// Workspace (orchestrator)
+V.work=async()=>{$('#view').innerHTML=`<h2>${t('work')}</h2><div class="glass card"><textarea id=wt rows=3 placeholder="${t('task')}"></textarea><div><button class=btn id=wr>✨ ${t('run')}</button></div></div><div id=wo style="margin-top:14px;display:grid;gap:12px"></div>`;
+ $('#wr').onclick=async()=>{const task=$('#wt').value.trim();if(!task)return;const o=$('#wo');$('#wr').disabled=true;o.innerHTML=`<div class="glass card" id=oc><div class=row><div class="orb sm think"></div><b>${t('orch')}</b></div></div>`;
+  try{const{steps}=await api('/orchestrate/plan',{body:{task}});$('#oc').querySelector('b').textContent='NOUR · '+steps.length+' agents';$('#oc').querySelector('.orb').classList.remove('think');
+   const g=document.createElement('div');g.className='grid';o.appendChild(g);g.innerHTML=steps.map((s,i)=>`<div class="glass card fade" id=s${i}><div class=row><span class=big>${h(s.avatar)}</span><b style="flex:1">${h(s.name)}</b><span class="st queued" id=st${i}>queued</span></div><div class=mu>${h(s.task)}</div><div id=so${i}></div></div>`).join('');
+   const setSt=(i,c)=>{$('#st'+i).className='st '+c;$('#st'+i).textContent=c};
+   const res=await Promise.all(steps.map(async(s,i)=>{setSt(i,'working');try{const r=await api('/orchestrate/run',{body:{agent:s.agent,task:s.task,original:task}});setSt(i,'done');$('#so'+i).innerHTML=`<div style="max-height:220px;overflow:auto">${md(r.text)}</div>`;return{name:s.name,output:r.text}}catch(e){setSt(i,'error');$('#so'+i).textContent=e.message;return null}}));
+   const ok=res.filter(Boolean);if(!ok.length)throw new Error('All agents failed');const f=document.createElement('div');f.className='glass card fade';f.innerHTML=`<div class=row><div class="orb sm think"></div><b>${t('final')}</b></div><div id=fo></div>`;o.appendChild(f);
+   const s=await api('/orchestrate/synth',{body:{task,results:ok}});f.querySelector('.orb').classList.remove('think');$('#fo').innerHTML=md(s.text)+`<div class=row style="margin-top:8px"><button class="btn ghost sm" id=fc>${t('copy')}</button></div>`;$('#fc').onclick=()=>navigator.clipboard.writeText(s.text).then(()=>toast(t('saved')))
+  }catch(e){toast(e.message)}$('#wr').disabled=false}};
+// Quran
+const aud=new Audio();
+V.quran=async()=>{const[sr,pg]=await Promise.all([api('/quran/surahs'),api('/quran/progress')]);const P=new Set(pg.map(p=>p.surah+':'+p.ayah));let cur=null;
+ $('#view').innerHTML=`<div class=two><div class=glass><input id=qs placeholder="${t('search')}"><div id=ql style="margin-top:8px;display:grid;gap:2px"></div></div><div class=glass id=qa style="padding:14px"><h2>${t('quran')}</h2></div></div>`;
+ const list=f=>{$('#ql').innerHTML=sr.filter(s=>!f||s.name.includes(f)||s.englishName.toLowerCase().includes(f.toLowerCase())||String(s.number)===f).map(s=>`<div class=hi data-n=${s.number}><span>${s.number}. ${h(s.englishName)}</span><span>${h(s.name)}</span></div>`).join('');document.querySelectorAll('#ql .hi').forEach(e=>e.onclick=()=>open(+e.dataset.n))};list();
+ $('#qs').oninput=e=>{const v=e.target.value.trim(),m=v.match(/^(\d+):(\d+)$/);m?open(+m[1],+m[2]):list(v)};
+ async function open(n,at){const d=await api('/quran/surah/'+n+'?lang='+S.lang);cur=d;const done=()=>d.ayahs.filter(a=>P.has(n+':'+a.n)).length;
+  $('#qa').innerHTML=`<div class=row style="justify-content:space-between"><h2 style="margin:0">${n}. ${h(d.name)} · ${h(d.englishName)}</h2><label class=mu>${t('speed')} <select id=sp style="width:auto"><option>0.75</option><option selected>1</option><option>1.25</option></select></label></div><div class=row><div class=prog style="flex:1"><i id=pb></i></div><span class=mu id=pt></span></div>
+  ${d.ayahs.map(a=>`<div class="ayah glass" id=ay${a.n}><div class=ar>${h(a.ar)} ﴿${a.n}﴾</div><div class=mu>${h(a.tr)}</div><div class=row><button class="btn sm" data-p="${h(a.audio)}">▶ ${n}:${a.n}</button><label class=row><input type=checkbox style="width:auto" data-m=${a.n} ${P.has(n+':'+a.n)?'checked':''}>${t('mem')}</label><button class="btn ghost sm" data-t=${a.n}>${t('tajweed')}</button></div><div id=tj${a.n} class=mu></div></div>`).join('')}`;
+  const upd=()=>{$('#pb').style.width=done()/d.ayahs.length*100+'%';$('#pt').textContent=done()+'/'+d.ayahs.length};upd();
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{aud.src=b.dataset.p;aud.playbackRate=+$('#sp').value;aud.play().catch(e=>toast(e.message))});
+  document.querySelectorAll('[data-m]').forEach(c=>c.onchange=async()=>{const k=n+':'+c.dataset.m;c.checked?P.add(k):P.delete(k);await api('/quran/progress',{body:{surah:n,ayah:+c.dataset.m,done:c.checked}});upd()});
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=async()=>{const a=d.ayahs.find(x=>x.n==b.dataset.t),o=$('#tj'+a.n);o.textContent='…';try{const r=await api('/chat',{body:{agent:'quran',message:`Explain the tajweed rules and pronunciation points for Surah ${d.englishName} (${n}), ayah ${a.n}, whose text is: ${a.ar}\nBe educational, mention only rules you are sure of.`}});o.innerHTML=md(r.text)}catch(e){o.textContent=e.message}});
+  if(at)document.getElementById('ay'+at)?.scrollIntoView({behavior:'smooth'})}};
+// Settings & plans
+V.set=async()=>{const u=S.user,P=[['Free','$0','Core agents, history'],['Pro','$9','All models, custom agents, priority'],['Team','$29','Shared agents, collaboration']];
+ $('#view').innerHTML=`<h2>${t('set')}</h2><div class="glass card" style="max-width:520px"><div class=row>${avatar(u)}<input type=file id=pf accept="image/*" style="flex:1"></div><input id=pn value="${h(u.name)}"><div class=row><select id=pl>${['ar','fr','en'].map(l=>`<option value=${l} ${S.lang===l?'selected':''}>${{ar:'العربية',fr:'Français',en:'English'}[l]}</option>`).join('')}</select><button class="btn ghost" id=pt>${S.theme==='dark'?'☀️':'🌙'} ${t('theme')}</button></div>
+ <div class=row><button class=btn id=ps>${t('save')}</button><button class="btn ghost" id=lo>${t('logout')}</button></div></div><h2 style="margin-top:22px">${t('plans')}</h2><div class=grid>${P.map(p=>`<div class="glass card"><b>${p[0]}</b><div class="big grad">${p[1]}</div><div class=mu>${p[2]}</div><button class="btn ghost" data-u=${p[0]}>${u.plan===p[0].toLowerCase()?'✓':t('upg')}</button></div>`).join('')}</div>`;
+ let av;$('#pf').onchange=e=>{const i=new Image;i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;c.getContext('2d').drawImage(i,0,0,128,128);av=c.toDataURL('image/jpeg',.8)};i.src=URL.createObjectURL(e.target.files[0])};
+ $('#ps').onclick=async()=>{try{S.user=await api('/me',{method:'PUT',body:{name:$('#pn').value,avatar:av,lang:$('#pl').value}});S.lang=S.user.lang;applyLang();toast(t('saved'))}catch(e){toast(e.message)}};
+ $('#pt').onclick=()=>{S.theme=S.theme==='dark'?'light':'dark';applyLang()};$('#lo').onclick=logout;
+ document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>api('/plan/upgrade',{body:{plan:b.dataset.u}}).catch(e=>toast(e.message)))};
+(async()=>{document.documentElement.dataset.theme=S.theme;try{S.cfg=await api('/config')}catch{}
+ if(S.cfg.googleClientId){const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>!S.user&&authView();document.head.appendChild(s)}
+ document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';document.documentElement.lang=S.lang;
+ if(S.token){try{S.user=await api('/me');return enter()}catch{}}authView()})();
+</script></body></html>
